@@ -29,6 +29,8 @@ def validate(line: str) -> None:
         )
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
+    if "  " in line:
+        raise ValueError("entry must not contain double spaces")
     # 155 characters: comfortably inside the limit, nothing to trim.
 
 
